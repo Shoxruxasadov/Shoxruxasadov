@@ -115,17 +115,6 @@ const shoxrux = {
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=Shoxruxasadov&hide_border=true&bg_color=1C1917&color=0891B2&line=0891B2&point=C9D1D9&area=true&area_color=0891B2" alt="Activity Graph" />
 </div>
 
-<!-- ====================== SNAKE ====================== -->
-## 🐍 Contribution Snake
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Shoxruxasadov/Shoxruxasadov/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Shoxruxasadov/Shoxruxasadov/output/github-snake.svg" />
-    <img alt="Contribution Snake" src="https://raw.githubusercontent.com/Shoxruxasadov/Shoxruxasadov/output/github-snake.svg" />
-  </picture>
-</div>
-
 <!-- ====================== CONNECT ====================== -->
 ## 🌐 Connect with Me
 
