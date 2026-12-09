@@ -10,7 +10,7 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
 </div>
 
 <p align="center">
-  <a href="https://moviego.uz"><img src="assets/moviego.6af03e92.svg" width="66.24%" alt="MovieGo: streaming service on 7 platforms, built solo" /></a>
+  <a href="https://moviego.uz"><img src="assets/moviego-0.0f65af86.svg" width="52.046%" alt="MovieGo: streaming service on 7 platforms, built solo" /></a><a href="https://apps.apple.com/us/app/moviego/id6802712031"><img src="assets/moviego-1.58ff1fda.svg" width="5.678%" alt="MovieGo on the App Store" /></a><a href="https://play.google.com/store/apps/details?id=com.hyperheadz.moviego"><img src="assets/moviego-2.587c6f92.svg" width="5.678%" alt="MovieGo on Google Play" /></a><a name="moviego-edge"><img src="assets/moviego-3.6363df3f.svg" width="2.839%" alt="" /></a>
   <img src="assets/hyperheadz.957a20fc.svg" width="30.76%" alt="HyperHeadz: CEO and Founder of my IT company" />
 </p>
 <p align="center">
