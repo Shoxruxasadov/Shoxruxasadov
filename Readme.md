@@ -17,7 +17,7 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
   <img src="assets/contrib.54003bc6.svg" width="24%" alt="5,244 GitHub contributions this year" />
   <img src="assets/projects.092cc541.svg" width="24%" alt="100+ successful projects to date" />
   <a href="https://play.google.com/store/apps/details?id=com.mycompany.avtosinov"><img src="assets/avtotest.c16927e1.svg" width="24%" alt="Avto Test: 50K+ downloads on Google Play" /></a>
-  <a href="https://www.sohilhotel.uz"><img src="assets/sohil.6dc52daa.svg" width="24%" alt="Sohil Hotel: website and admin system for 50+ rooms" /></a>
+  <img src="assets/twogivers.762a33ea.svg" width="24%" alt="2givers: global charity community, 5 apps built solo in 5 months" />
 </p>
 <p align="center">
   <img src="assets/apps-label.504749e9.svg" width="98%" alt="More apps in the App Store and Google Play" /><br>
