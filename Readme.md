@@ -32,8 +32,13 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
 </p>
 <!-- contact:end -->
 
+<!-- vcard:start -->
+<p align="center">
+  <a href="https://shoxruxasadov.uz"><img src="assets/vcard-0.4381f56e.svg" width="31.643%" alt="Shoxrux Asadov" /></a><a href="https://shoxruxasadov.uz"><img src="assets/vcard-1.d84d6cec.svg" width="19.954%" alt="shoxruxasadov.uz" /></a><a href="mailto:info@hyperheadz.uz"><img src="assets/vcard-2.c002b42e.svg" width="21.725%" alt="info@hyperheadz.uz" /></a><a href="tel:+998952404090"><img src="assets/vcard-3.49a3d4c9.svg" width="21.371%" alt="+998 95 240 40 90" /></a><a name="vcard-r"><img src="assets/vcard-r.05c51988.svg" width="3.306%" alt="" /></a>
+</p>
+<!-- vcard:end -->
+
 <div align="center">
-<sub><a href="https://shoxruxasadov.uz"><b>Portfolio</b></a> · <a href="mailto:info@hyperheadz.uz"><b>Email</b></a></sub><br>
 <sub>Most of my code belongs to clients or is private. Happy to walk through the architecture on a call.</sub>
 <br><br>
 </div>
