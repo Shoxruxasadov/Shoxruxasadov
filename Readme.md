@@ -11,7 +11,7 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
 
 <p align="center">
   <a href="https://moviego.uz"><img src="assets/moviego.svg" width="66%" alt="MovieGo: streaming service on 7 platforms, built solo" /></a>
-  <img src="assets/hyperheadz.svg" width="31%" alt="HyperHeadz: my registered IT company, Founder and Lead Developer" />
+  <img src="assets/hyperheadz.svg" width="31%" alt="HyperHeadz: CEO and Founder of my IT company" />
 </p>
 <p align="center">
   <img src="assets/contrib.svg" width="24%" alt="5,244 GitHub contributions this year" />
