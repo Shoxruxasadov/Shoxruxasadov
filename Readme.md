@@ -28,11 +28,12 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
 
 <!-- contact:start -->
 <p align="center">
-  <a name="contact-l"><img src="assets/contact-l.202613e4.svg" width="3.306%" alt="" /></a><a href="https://shoxruxasadov.uz"><img src="assets/contact-globe.4ecc15af.svg" width="13.224%" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/shoxruxasadov"><img src="assets/contact-linkedin.f1115be9.svg" width="13.814%" alt="LinkedIn" /></a><a href="https://www.instagram.com/shoxruxasadovv"><img src="assets/contact-instagram.e68d1695.svg" width="14.759%" alt="Instagram" /></a><a href="https://t.me/shoxruxasadovv"><img src="assets/contact-telegram.bdd5d1b6.svg" width="14.405%" alt="Telegram" /></a><a href="mailto:shoxruxasadov05@mail.ru"><img src="assets/contact-maildotru.97967a28.svg" width="11.453%" alt="Email" /></a><a name="contact-r"><img src="assets/contact-r.f218c5f7.svg" width="27.039%" alt="" /></a>
+  <a name="social-l"><img src="assets/social-l.eb4f7d92.svg" width="3.306%" alt="" /></a><a href="https://t.me/shoxruxasadovv"><img src="assets/social-telegram.9a52c00a.svg" width="13.933%" alt="Telegram" /></a><a href="https://www.instagram.com/shoxruxasadovv"><img src="assets/social-instagram.971d0aea.svg" width="14.287%" alt="Instagram" /></a><a href="https://www.linkedin.com/in/shoxruxasadov"><img src="assets/social-linkedin.6f8e6fd2.svg" width="13.342%" alt="LinkedIn" /></a><a name="social-x"><img src="assets/social-x.d2fc565f.svg" width="8.383%" alt="X (coming soon)" /></a><a name="social-threads"><img src="assets/social-threads.31707960.svg" width="13.224%" alt="Threads (coming soon)" /></a><a name="social-youtube"><img src="assets/social-youtube.ec13d9eb.svg" width="13.814%" alt="YouTube (coming soon)" /></a><a name="social-reddit"><img src="assets/social-reddit.a7d85a05.svg" width="11.807%" alt="Reddit (coming soon)" /></a><a name="social-r"><img src="assets/social-r.a54a66a2.svg" width="5.904%" alt="" /></a>
 </p>
 <!-- contact:end -->
 
 <div align="center">
+<sub><a href="https://shoxruxasadov.uz"><b>Portfolio</b></a> · <a href="mailto:shoxruxasadov05@mail.ru"><b>Email</b></a></sub><br>
 <sub>Most of my code belongs to clients or is private. Happy to walk through the architecture on a call.</sub>
 <br><br>
 </div>
