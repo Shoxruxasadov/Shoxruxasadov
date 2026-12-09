@@ -2,8 +2,6 @@
 
 ### Hi, I'm Shoxrux 👋
 
-<img src="assets/hyperheadz.svg" width="300" alt="HyperHeadz: Founder &amp; Lead Developer" />
-
 Full-stack TypeScript developer, building **[MovieGo](https://moviego.uz)** under my company HyperHeadz.<br>
 I build whole products alone: backend, web, mobile and TV, from the first commit to the store release.
 
@@ -27,6 +25,8 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
 </p>
 
 <div align="center">
+
+<img src="assets/hyperheadz.svg" width="300" alt="HyperHeadz: my company" />
 
 [**Portfolio**](https://shoxruxasadov.uz) · [**LinkedIn**](https://www.linkedin.com/in/shoxruxasadov) · [**Telegram**](https://t.me/shoxruxasadovv) · [**Email**](mailto:shoxruxasadov05@mail.ru)
 
