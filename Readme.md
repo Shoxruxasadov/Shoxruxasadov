@@ -33,7 +33,7 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
 <!-- contact:end -->
 
 <div align="center">
-<sub><a href="https://shoxruxasadov.uz"><b>Portfolio</b></a> · <a href="mailto:shoxruxasadov05@mail.ru"><b>Email</b></a></sub><br>
+<sub><a href="https://shoxruxasadov.uz"><b>Portfolio</b></a> · <a href="mailto:info@hyperheadz.uz"><b>Email</b></a></sub><br>
 <sub>Most of my code belongs to clients or is private. Happy to walk through the architecture on a call.</sub>
 <br><br>
 </div>
