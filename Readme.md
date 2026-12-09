@@ -2,7 +2,9 @@
 
 ### Hi, I'm Shoxrux 👋
 
-Full-stack TypeScript developer and founder of **[MovieGo](https://moviego.uz)**.<br>
+<img src="assets/hyperheadz.svg" width="300" alt="HyperHeadz: Founder &amp; Lead Developer" />
+
+Full-stack TypeScript developer, building **[MovieGo](https://moviego.uz)** under my company HyperHeadz.<br>
 I build whole products alone: backend, web, mobile and TV, from the first commit to the store release.
 
 </div>
