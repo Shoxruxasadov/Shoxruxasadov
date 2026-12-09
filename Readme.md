@@ -26,12 +26,13 @@ I build whole products alone: backend, web, mobile and TV, from the first commit
   <img src="assets/stack.adbbb571.svg" width="98%" alt="Stack: NestJS, Node.js, Next.js, React Native, Expo, TypeScript, Tailwind CSS, PostgreSQL, Prisma, MongoDB, Redis, Socket.IO, Firebase, Flutter, Docker, Fly.io, Vercel, Figma, Claude API" />
 </p>
 
+<!-- contact:start -->
+<p align="center">
+  <img src="assets/contact-l.202613e4.svg" width="3.306%" alt="" /><a href="https://shoxruxasadov.uz"><img src="assets/contact-globe.4ecc15af.svg" width="13.224%" alt="Portfolio" /></a><a href="https://www.linkedin.com/in/shoxruxasadov"><img src="assets/contact-linkedin.f1115be9.svg" width="13.814%" alt="LinkedIn" /></a><a href="https://www.instagram.com/shoxruxasadovv"><img src="assets/contact-instagram.e68d1695.svg" width="14.759%" alt="Instagram" /></a><a href="https://t.me/shoxruxasadovv"><img src="assets/contact-telegram.bdd5d1b6.svg" width="14.405%" alt="Telegram" /></a><a href="mailto:shoxruxasadov05@mail.ru"><img src="assets/contact-maildotru.97967a28.svg" width="11.453%" alt="Email" /></a><img src="assets/contact-r.f218c5f7.svg" width="27.039%" alt="" />
+</p>
+<!-- contact:end -->
+
 <div align="center">
-
-[**Portfolio**](https://shoxruxasadov.uz) · [**LinkedIn**](https://www.linkedin.com/in/shoxruxasadov) · [**Telegram**](https://t.me/shoxruxasadovv) · [**Email**](mailto:shoxruxasadov05@mail.ru)
-
 <sub>Most of my code belongs to clients or is private. Happy to walk through the architecture on a call.</sub>
-
-<br>
-
+<br><br>
 </div>
