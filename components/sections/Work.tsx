@@ -14,7 +14,7 @@ import lorenzonIcon from "@/images/sites/icon-lorenzon.png";
 const stats = [
   { n: "3+", label: "years shipping to production" },
   { n: "7", label: "platforms for MovieGo" },
-  { n: "15+", label: "apps and websites shipped" },
+  { n: "100+", label: "apps and websites shipped" },
   { n: "50K+", label: "downloads of Avto Test" },
 ];
 
