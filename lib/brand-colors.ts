@@ -48,4 +48,17 @@ export const brandColors: Record<string, string> = {
   "GigaAM": "#21A038",
   "Higgsfield": "#D1FE17",
   "Kie.ai": "#ffffff",
+  // payments: brand colours, lightened where the brand is too dark for the page
+  "Stripe": "#635BFF",
+  "PayPal": "#009CDE",
+  "RevenueCat": "#F25A5A",
+  "Payme": "#25E8FF",
+  "Click": "#0065FF",
+  "Uzum": "#7000FF",
+  "Rahmat": "#ffffff", // the brand is black and white
+  "Visa": "#5C7CFA",
+  "Mastercard": "#FF5F00",
+  "Uzcard": "#FF4202",
+  "Humo": "#DECB80",
+  "3-D Secure": "#ffffff",
 };
