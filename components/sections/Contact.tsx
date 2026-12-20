@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Arrow, GlassObject, H2, LineIcon, RoundIcon, Section, Two, external } from "@/components/ui";
+import { Arrow, BrandMark, GlassObject, H2, LineIcon, RoundIcon, Section, Two, external } from "@/components/ui";
 import hh from "@/images/logos/logo-hh.png";
 
 export function Writing() {
@@ -9,7 +9,8 @@ export function Writing() {
       <div className="grid grid--320">
         <a href="https://t.me/shoxruxasadovv" className="card link-card" {...external}>
           <RoundIcon>
-            <LineIcon name="send" />
+            {/* Telegram's own mark: the plain paper plane did not read as Telegram */}
+            <BrandMark icon="telegram" size={22} />
           </RoundIcon>
           <Two size={20} lead="Telegram channel." rest="Developer news in Uzbek." />
           <span className="lnk push-down">

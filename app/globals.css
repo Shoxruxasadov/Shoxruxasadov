@@ -89,9 +89,9 @@ button:focus-visible {
      Safari itself. Writing both made it keep just the -webkit- one, which
      Chrome ignores, so the header had no blur there. */
   backdrop-filter: blur(28px) saturate(160%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    0 10px 30px rgba(0, 0, 0, 0.35);
+  /* Only the thin highlight on top: a drop shadow read as a dark halo
+     round the bar on the night sky (Shoxrux: too much). */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
 .nav__brand {
@@ -265,9 +265,10 @@ button:focus-visible {
 .hero {
   position: relative;
   padding: 78px var(--pad-x) 0; /* room for the fixed header */
-  min-height: 800px;
+  min-height: 900px;
   overflow: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
 }
 
@@ -278,27 +279,71 @@ button:focus-visible {
   height: 100%;
 }
 
+/* The stars live on their own layer. Each one twinkles at its own pace, and
+   the whole layer drifts 40px over 80 seconds and back, so slowly it is
+   barely seen; the nebula dust behind stays put, which gives a little depth.
+   The layer is 40px bigger on every side so the drift never shows an edge. */
+.hero__stars {
+  position: absolute;
+  inset: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 92%);
+  animation: sky-drift 80s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.star {
+  opacity: var(--o);
+  animation: twinkle var(--d) ease-in-out var(--delay) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--o);
+  }
+  50% {
+    opacity: var(--lo);
+  }
+}
+
+@keyframes sky-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-40px, 12px, 0);
+  }
+}
+
+/* Scrolled away from the hero: the sky and the apps rest. */
+.hero.is-away .hero__stars,
+.hero.is-away .star,
+.hero.is-away .rim__arm,
+.hero.is-away .rim__app {
+  animation-play-state: paused;
+}
+
 .hero__inner {
   position: relative;
   z-index: 2;
   width: 100%;
   max-width: var(--max);
-  margin: 0 auto;
+  margin: 56px auto 0;
+  padding: 10px 0 250px; /* the planet and the apps live in the bottom padding */
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  gap: 24px 40px;
-  padding: 40px 0 56px;
+  text-align: center;
 }
 
 .hero__text {
-  flex: 1 1 500px;
-  min-width: 0;
-}
-
-.hero__art {
-  flex: 1 1 440px;
-  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .hero__title {
@@ -314,8 +359,8 @@ button:focus-visible {
 }
 
 .hero__lead {
-  margin: 26px 0 0;
-  max-width: 540px;
+  margin: 26px auto 0;
+  max-width: 720px;
   font-size: 19px;
   line-height: 1.5;
   color: var(--grey);
@@ -330,12 +375,24 @@ button:focus-visible {
   margin-top: 34px;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
 }
 
-@media (max-width: 760px) {
+/* Below desktop the hero is as tall as its content plus room for the rim. */
+@media (max-width: 1000px) {
   .hero {
     min-height: 0;
+  }
+  .hero__inner {
+    padding-bottom: 330px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero__inner {
+    margin-top: 40px;
+    padding-bottom: 210px;
   }
 }
 
@@ -426,203 +483,153 @@ button:focus-visible {
   }
 }
 
-/* ---------- 3D orbit ---------- */
+/* ---------- app rim ----------
+   The edge of a dark planet at the bottom of the hero, lit violet from
+   behind. The apps hang on arms from the planet's centre (far below the
+   hero) and the arms turn from -span to +span, each a step later than the
+   one before, so the apps sail along the rim without end. */
 
-.orb {
-  position: relative;
-  width: min(660px, 100%);
-  aspect-ratio: 1 / 1;
-  perspective: 1500px;
-  margin: 0 auto;
-  container-type: inline-size;
-}
-
-.orb__glow {
-  position: absolute;
-  inset: 8%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(140, 92, 255, 0.42), rgba(140, 92, 255, 0.12) 55%, rgba(140, 92, 255, 0));
-}
-
-.orb__plane {
+.rim {
+  --R: clamp(560px, 118vw, 1700px); /* planet radius */
+  --top: calc(100% - 200px); /* the planet's highest point */
+  --s: 74px; /* app tile at the top of the arc */
+  --gap: 16px; /* between the rim and the tiles */
+  --span: 36deg; /* an app sails from -span to +span */
+  --T: 90s; /* one app's crossing */
+  --fade: 190px; /* the bottom of the hero, where the planet sinks into the page */
   position: absolute;
   inset: 0;
-  transform-style: preserve-3d;
-  transform: rotateX(64deg);
+  z-index: 1;
+  pointer-events: none;
+  /* The planet's sides go down past the bottom of the hero: fade them into
+     the page instead of cutting them off with a straight line. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--fade)), transparent);
 }
 
-.orb__dots {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.17) 1px, transparent 1.6px);
-  background-size: 16px 16px;
-  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
-}
-
-.orb__inner-glow {
-  position: absolute;
-  inset: 22%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(140, 92, 255, 0.55), rgba(140, 92, 255, 0));
-}
-
-.ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  transform-style: preserve-3d;
-  animation: spin 64s linear infinite;
-}
-
-.ring--out {
-  inset: 3%;
-}
-
-.ring--in {
-  inset: 24%;
-  border-color: rgba(167, 139, 250, 0.3);
-  animation-duration: 44s;
-  animation-direction: reverse;
-}
-
-.sat {
+.rim__glow {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  transform: rotateZ(var(--a)) translateX(var(--r));
+  top: calc(var(--top) - 260px);
+  width: calc(var(--R) * 2);
+  height: 520px;
+  translate: -50% 0;
+  background: radial-gradient(ellipse 30% 50% at 50% 50%, rgba(140, 92, 255, 0.34), rgba(140, 92, 255, 0) 70%);
 }
 
-/* Counter-rotates so every tile keeps facing the viewer, and lifts it by half
-   its height so it stands on the ring instead of sinking through the plane. */
-.face {
-  position: absolute;
-  left: 0;
-  top: 0;
-  transform-style: preserve-3d;
-  animation: face 64s linear infinite;
-}
-
-.ring--in .face {
-  animation-duration: 44s;
-  animation-direction: reverse;
-}
-
-.tile {
-  width: clamp(46px, 13cqw, 78px);
-  aspect-ratio: 1 / 1;
-  border-radius: 27%;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  display: grid;
-  place-items: center;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-  transition: box-shadow 0.6s ease;
-}
-
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(165deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0) 46%);
-}
-
-.tile svg {
-  position: relative;
-  width: 46%;
-  height: 46%;
-}
-
-.tile--chip {
-  width: clamp(32px, 8.4cqw, 50px);
-  border-radius: 50%;
-  background: linear-gradient(160deg, #24222f, #0d0c14);
-  border-color: rgba(167, 139, 250, 0.35);
-}
-
-.tile--chip::before {
-  content: none;
-}
-
-.tile--chip svg {
-  width: 48%;
-  height: 48%;
-}
-
-.tile.is-lit {
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.55),
-    0 0 46px var(--violet),
-    0 0 90px rgba(140, 92, 255, 0.4);
-}
-
-/* The core stands back up inside the tilted plane, so tiles pass behind it. */
-.core {
+.rim__planet {
   position: absolute;
   left: 50%;
-  top: 50%;
-  /* translateY(-51%): the cube stands on the plane; at -34% its lower part cut
-     through the plane and the dots and ring showed as a seam across it. */
-  transform: translate(-50%, -50%) rotateX(-64deg) translateY(-51%);
-}
-
-.cube {
-  width: clamp(96px, 27cqw, 168px);
-  aspect-ratio: 1 / 1;
-  border-radius: 26%;
-  position: relative;
-  overflow: hidden;
-  background: var(--glass);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow:
-    0 0 120px rgba(140, 92, 255, 0.7),
-    0 30px 60px rgba(0, 0, 0, 0.5),
-    inset 0 2px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -24px 40px rgba(20, 0, 80, 0.5);
-}
-
-.cube__shine {
-  position: absolute;
-  left: 12%;
-  top: 8%;
-  width: 46%;
-  height: 12%;
+  top: var(--top);
+  width: calc(var(--R) * 2);
+  aspect-ratio: 1;
+  translate: -50% 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.55);
-  transform: rotate(-14deg);
+  background: radial-gradient(circle at 50% 0%, #110d1e 0, #050507 8%);
+  box-shadow:
+    0 0 0 1px rgba(226, 214, 255, 0.75),
+    0 -2px 10px rgba(205, 186, 255, 0.7),
+    0 -16px 60px rgba(150, 110, 255, 0.5),
+    0 -70px 200px rgba(140, 92, 255, 0.3),
+    inset 0 22px 70px rgba(140, 92, 255, 0.22);
 }
 
-.cube__label {
+.rim__shine {
   position: absolute;
-  right: 11%;
-  bottom: 6%;
-  font-size: clamp(38px, 11cqw, 70px);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  color: #fff;
+  left: 50%;
+  top: calc(var(--top) - 3px);
+  width: min(960px, 90%);
+  height: 6px;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%, #fff, rgba(214, 196, 255, 0.5) 30%, rgba(140, 92, 255, 0) 70%);
+  filter: blur(1.5px);
 }
 
-@keyframes spin {
+/* Apps fade in at one side of the screen and out at the other. */
+.rim__track {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.rim__arm,
+.rim__app {
+  animation-duration: var(--T);
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--T) * var(--i) / var(--n) * -1);
+  will-change: transform;
+}
+
+.rim__arm {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--top) + var(--R)); /* the planet's centre */
+  animation-name: rim-sail;
+  animation-timing-function: linear;
+}
+
+.rim__app {
+  position: absolute;
+  left: calc(var(--s) / -2);
+  top: calc((var(--R) + var(--gap) + var(--s)) * -1);
+  width: var(--s);
+  height: var(--s);
+  padding: calc(var(--s) * 0.08);
+  border-radius: 29%;
+  background: linear-gradient(180deg, rgba(40, 40, 50, 0.8), rgba(14, 14, 18, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(140, 92, 255, 0.18);
+  animation-name: rim-size; /* largest at the top of the arc */
+  animation-timing-function: ease-in-out;
+}
+
+.rim__app img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 22%;
+}
+
+@keyframes rim-sail {
   from {
-    transform: rotateZ(0deg);
+    transform: rotate(calc(var(--span) * -1));
   }
   to {
-    transform: rotateZ(360deg);
+    transform: rotate(var(--span));
   }
 }
 
-@keyframes face {
-  from {
-    transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--a))) rotateZ(0deg) rotateX(-64deg) translateY(-50%);
+@keyframes rim-size {
+  0%,
+  100% {
+    transform: scale(0.72);
   }
-  to {
-    transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--a))) rotateZ(-360deg) rotateX(-64deg) translateY(-50%);
+  50% {
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 1000px) {
+  .rim {
+    --s: 64px;
+    --top: calc(100% - 180px);
+    --fade: 170px;
+  }
+}
+
+/* A small planet: the apps are spread wider so they do not crowd. */
+@media (max-width: 760px) {
+  .rim {
+    --s: 52px;
+    --top: calc(100% - 80px);
+    --span: 54deg;
+    --T: 70s;
+    --fade: 70px;
   }
 }
 
@@ -879,6 +886,7 @@ button:focus-visible {
   overflow: hidden;
   display: flex;
   flex-wrap: wrap;
+  container: mg / inline-size;
 }
 
 .mg__text {
@@ -918,11 +926,34 @@ button:focus-visible {
   color: var(--grey);
 }
 
+/* Phones: the three numbers still fit on one line at 390px. */
+@media (max-width: 420px) {
+  .mg__facts {
+    column-gap: 18px;
+  }
+  .mg__n {
+    font-size: 30px;
+  }
+}
+
 .mg__stage {
   flex: 1.4 1 480px;
   min-width: 0;
   position: relative;
   height: clamp(300px, 36vw, 520px);
+  container-type: inline-size; /* the phone's corners follow its width */
+}
+
+/* Once the stage drops under the text (380px + 480px no longer fit side by
+   side), its height follows its width, as the devices do, so the tablet
+   width does not squeeze a full-size TV, laptop and phone into 300px. */
+@container mg (width < 860px) {
+  .mg__stage {
+    height: auto;
+    aspect-ratio: 1.35;
+    min-height: 300px;
+    max-height: 560px;
+  }
 }
 
 .mg__dots {
@@ -1009,15 +1040,19 @@ button:focus-visible {
   right: 8%;
   bottom: 5%;
   width: 21%;
-  padding: 5px;
-  border-radius: 28px;
+  /* Corners and bezel scale with the phone, so a small phone on a narrow
+     screen still looks like a phone and not a capsule. */
+  --bezel: min(5px, 1cqw);
+  --corner: min(28px, 4cqw);
+  padding: var(--bezel);
+  border-radius: var(--corner);
   border-color: rgba(255, 255, 255, 0.16);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.65);
 }
 
 .mg__phone img {
   aspect-ratio: 9 / 19.5;
-  border-radius: 23px;
+  border-radius: calc(var(--corner) - var(--bezel));
 }
 
 /* ---------- apps ---------- */
@@ -1878,15 +1913,16 @@ html.modal-open {
   html {
     scroll-behavior: auto;
   }
-  .ring {
+  .hero__stars,
+  .star {
     animation: none;
   }
-  .face {
-    animation: none;
-    transform: translate(-50%, -50%) rotateZ(calc(-1 * var(--a))) rotateX(-64deg) translateY(-50%);
+  /* the apps stay where they are, spread along the rim */
+  .rim__arm,
+  .rim__app {
+    animation-play-state: paused;
   }
   .pill,
-  .tile,
   .sound-btn,
   .apps__tab,
   .lnk,

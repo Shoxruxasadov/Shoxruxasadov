@@ -110,7 +110,7 @@ export function Apps() {
                 className="apps__tab"
                 onClick={() => setSel(k)}
               >
-                <Image src={a.icon} alt="" width={52} height={52} />
+                <Image src={a.icon} alt="" width={52} height={52} placeholder="blur" />
                 <span>{a.name}</span>
               </button>
             ))}
@@ -154,9 +154,9 @@ export function Apps() {
           <div className="apps__glow" aria-hidden="true" />
           {cur.shots.length ? (
             <div className="apps__shots" key={cur.key}>
-              <Image src={cur.shots[0]} alt="" sizes="180px" className="shot shot--left" />
-              <Image src={cur.shots[1]} alt={`${cur.name} screenshot`} sizes="206px" className="shot shot--mid" />
-              <Image src={cur.shots[2]} alt="" sizes="180px" className="shot shot--right" />
+              <Image src={cur.shots[0]} placeholder="blur" alt="" sizes="180px" className="shot shot--left" />
+              <Image src={cur.shots[1]} placeholder="blur" alt={`${cur.name} screenshot`} sizes="206px" className="shot shot--mid" />
+              <Image src={cur.shots[2]} placeholder="blur" alt="" sizes="180px" className="shot shot--right" />
             </div>
           ) : (
             <div className="apps__nda" key={cur.key}>

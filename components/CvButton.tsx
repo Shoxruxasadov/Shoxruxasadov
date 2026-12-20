@@ -76,8 +76,8 @@ export function CvButton({ className, children }: { className: string; children:
           </div>
         </div>
         <div className="cv-modal__pages">
-          <Image src={page1} alt="CV, page 1 of 2" sizes="(max-width: 860px) 94vw, 780px" className="cv-modal__page" />
-          <Image src={page2} alt="CV, page 2 of 2" sizes="(max-width: 860px) 94vw, 780px" className="cv-modal__page" />
+          <Image src={page1} placeholder="blur" alt="CV, page 1 of 2" sizes="(max-width: 860px) 94vw, 780px" className="cv-modal__page" />
+          <Image src={page2} placeholder="blur" alt="CV, page 2 of 2" sizes="(max-width: 860px) 94vw, 780px" className="cv-modal__page" />
         </div>
       </dialog>
     </>

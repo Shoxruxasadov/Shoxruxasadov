@@ -35,8 +35,8 @@ export function Stats() {
 }
 
 const mgFacts = [
-  { n: "2,491", label: "commits" },
-  { n: "381", label: "API endpoints" },
+  { n: "2,500", label: "commits" },
+  { n: "+380", label: "API endpoints" },
   { n: "7", label: "platforms" },
 ];
 
@@ -97,18 +97,18 @@ export function MovieGo() {
           <div className="mg__glow" aria-hidden="true" />
           <div className="mg__tv">
             <div className="frame frame--tv">
-              <Image src={mgTv} alt="MovieGo on Android TV" sizes="(max-width: 900px) 70vw, 520px" />
+              <Image src={mgTv} placeholder="blur" alt="MovieGo on Android TV" sizes="(max-width: 900px) 70vw, 520px" />
             </div>
             <div className="mg__tv-stand" aria-hidden="true" />
           </div>
           <div className="mg__laptop">
             <div className="frame frame--laptop">
-              <Image src={mgWeb} alt="MovieGo website" sizes="(max-width: 900px) 55vw, 400px" />
+              <Image src={mgWeb} placeholder="blur" alt="MovieGo website" sizes="(max-width: 900px) 55vw, 400px" />
             </div>
             <div className="mg__laptop-base" aria-hidden="true" />
           </div>
           <div className="frame frame--phone mg__phone">
-            <Image src={mgPhone} alt="MovieGo on iPhone" sizes="(max-width: 900px) 22vw, 150px" />
+            <Image src={mgPhone} placeholder="blur" alt="MovieGo on iPhone" sizes="(max-width: 900px) 22vw, 150px" />
           </div>
         </div>
       </div>
@@ -133,8 +133,7 @@ const sites = [
     text: "Website for a US trucking company, with a driver application form.",
     stack: "Next.js · Framer Motion · 2026",
     link: { label: "kk-transportation.vercel.app", href: "https://kk-transportation.vercel.app" },
-    // the brightest of the three: toned down a little so it sits in the dark page
-    dim: true,
+    dim: false,
   },
   {
     shot: lorenzon,
@@ -142,7 +141,7 @@ const sites = [
     name: "Lorenzon.",
     text: "Music streaming service, similar to Spotify.",
     stack: "Next.js · NestJS · MongoDB · 2024",
-    link: null,
+    link: { label: "lorenzon.vercel.app", href: "https://lorenzon.vercel.app" },
     dim: false,
   },
 ] as const;
@@ -161,6 +160,7 @@ export function Sites() {
               <div className="site__screen">
                 <Image
                   src={s.shot}
+                  placeholder="blur"
                   alt={`${s.name.replace(/\.$/, "")} website`}
                   sizes="(max-width: 700px) 80vw, 300px"
                   className={s.dim ? "site__img site__img--dim" : "site__img"}
