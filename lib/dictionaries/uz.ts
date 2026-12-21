@@ -1,0 +1,202 @@
+// O‘zbekcha. The wording follows the Uzbek CV (Blog/content/cv/build.py).
+// o‘ and g‘ are written with ‘ (U+2018), the tutuq belgisi with ’ (U+2019).
+
+import type { Dict } from "./en";
+
+export const uz: Dict = {
+  meta: {
+    title: "Shoxrux Asadov · TypeScript full-stack dasturchi",
+    description:
+      "Toshkentlik TypeScript full-stack dasturchi. Web, mobil, TV va kompyuter ilovalari backendi bilan, bitta tilda. MovieGo asoschisi.",
+    ogLocale: "uz_UZ",
+  },
+  nav: {
+    label: "Asosiy",
+    links: ["Ishlar", "Xizmatlar", "Men haqimda", "Blog", "Aloqa"],
+    start: "Loyiha boshlash",
+    language: "Til",
+  },
+  hero: {
+    available: "Yangi loyihalarga ochiqman",
+    where: "Toshkent, UTC+5",
+    before: "Sizga yaratib beraman:",
+    words: ["web ilova.", "iOS ilova.", "Android ilova.", "TV ilova.", "desktop ilova.", "backend.", "butun mahsulot."],
+    leadStrong: "Shoxrux Asadov, TypeScript full-stack dasturchi.",
+    lead: "Bazadan televizorgacha bitta til. 7 platformadagi MovieGo striming xizmati asoschisi.",
+    start: "Loyiha boshlash",
+    cv: "Rezyumeni yuklash",
+    sound: "Klaviatura ovozi",
+    soundMute: "Klaviatura ovozini o‘chirish",
+    soundPlay: "Klaviatura ovozini yoqish",
+    rim: "Men qurgan ilovalar",
+  },
+  cv: {
+    title: "Rezyume, 2 sahifa",
+    download: "Rezyumeni yuklash",
+    close: "Yopish",
+    language: "Rezyume tili",
+    pages: ["Rezyume, 1-sahifa (jami 2)", "Rezyume, 2-sahifa (jami 2)"],
+  },
+  stats: {
+    label: "Raqamlarda",
+    items: [
+      { n: "3+", label: "yillik production tajribasi" },
+      { n: "7", label: "MovieGo platformalari" },
+      { n: "100+", label: "chiqarilgan ilova va sayt" },
+      { n: "50K+", label: "Avto Test yuklanishi" },
+    ],
+  },
+  movieGo: {
+    lead: "MovieGo.",
+    rest: "O‘zimning striming xizmatim, har bir ekranda.",
+    role: "Asoschi, 2024-yildan beri.",
+    text: "Birga tomosha qilish xonalari va ovozli chatli striming xizmati: web, iOS, Android, Android TV, Apple TV, Samsung Tizen, LG webOS va kompyuterda.",
+    facts: [
+      { n: "2 500", label: "commit" },
+      { n: "+380", label: "API endpoint" },
+      { n: "7", label: "platforma" },
+    ],
+    visit: "moviego.uz’ga o‘tish",
+    appStore: "MovieGo App Store’da",
+    googlePlay: "MovieGo Google Play’da",
+    tvAlt: "MovieGo Android TV’da",
+    webAlt: "MovieGo sayti",
+    phoneAlt: "MovieGo iPhone’da",
+  },
+  apps: {
+    lead: "Do‘konlardagi ilovalar.",
+    rest: "AI ilovalar, ketring xizmati va haydovchilik imtihoni trenajyori.",
+    tabs: "Ilovalar",
+    overview: "Qisqacha",
+    year: "Yil",
+    builtWith: "Texnologiya",
+    store: "Do‘kon",
+    soon: "Tez kunda",
+    nda: "Tafsilotlar NDA ostida",
+    underNda: "NDA ostida",
+    shotAlt: "{name} skrinshoti",
+    desc: {
+      teamlunch: "Jamoalar uchun ketring va restoranlar uchun alohida ilova.",
+      calway: "Ovqat rasmidan kaloriyani hisoblaydigan AI.",
+      plantus: "O‘simlikni aniqlaydigan AI, parvarish bo‘yicha maslahatlar bilan.",
+      antiqpro: "Antikvar buyumlarni aniqlaydigan AI, taxminiy narxi bilan.",
+      cointerest: "Tangalarni aniqlaydigan AI: qiymati, holati va tarixi.",
+      gardenz: "Ekish taqvimi va eslatmalari bor bog‘ rejalashtiruvchi.",
+      speakem: "Tafsilotlar NDA ostida.",
+      avtotest: "Haydovchilik imtihoniga tayyorgarlik, 50K+ yuklanish.",
+      moviego: "Birga tomosha qilish xonalari va ovozli chatli striming xizmati.",
+      lorenzon: "Spotify’ga o‘xshash musiqa striming xizmati.",
+    },
+  },
+  sites: {
+    lead: "Saytlar va web ilovalar.",
+    rest: "Tez, ko‘p tilli va qidiruvga tayyor.",
+    shotAlt: "{name} sayti",
+    private: "Yopiq",
+    text: {
+      asmira: "Buxorodagi yuridik firma uchun sayt, o‘zbek va rus tillarida.",
+      kk: "AQShdagi yuk tashish kompaniyasi uchun sayt, haydovchilar uchun ariza formasi bilan.",
+      lorenzon: "Spotify’ga o‘xshash musiqa striming xizmati.",
+    },
+  },
+  services: {
+    lead: "Sizga nima qurib bera olaman.",
+    rest: "Bitta landing sahifadan butun mahsulotgacha.",
+    items: [
+      {
+        lead: "Saytlar va web ilovalar.",
+        rest: "Next.js’da kompaniya saytlari, landing sahifalar, dashboard va admin panellar. Tez, ko‘p tilli, qidiruvga tayyor.",
+      },
+      { lead: "Mobil ilovalar.", rest: "React Native va Expo’da iOS va Android: birinchi ekrandan do‘konga chiqarishgacha." },
+      {
+        lead: "Backend va API.",
+        rest: "NestJS, PostgreSQL va Prisma. Ro‘yxatdan o‘tish, to‘lovlar, fayl saqlash, real-time chat va ovozli xonalar.",
+      },
+      {
+        lead: "TV va kompyuter ilovalari.",
+        rest: "Android TV, LG webOS va Samsung Tizen, hamda Electron’da kompyuter ilovalari.",
+      },
+      {
+        lead: "Startaplar uchun MVP.",
+        rest: "G‘oyadan ishlaydigan mahsulotgacha: backend, web va mobil bitta jamoadan, HyperHeadz MCHJ orqali.",
+      },
+      {
+        lead: "AI imkoniyatlari.",
+        rest: "Mahsulotingiz ichida Claude, ChatGPT va Gemini: yordamchilar, rasmni aniqlash, aqlli qidiruv. Ovoz uchun ElevenLabs, Whisper va GigaAM.",
+      },
+      { lead: "AI video.", rest: "Mahsulotingiz va ijtimoiy tarmoqlar uchun Higgsfield va Kie.ai’da tayyorlangan videolar." },
+    ],
+    priceLead: "Narx individual.",
+    priceRest: "Har bir loyiha boshqacha. Nima kerakligini ayting, hajmi, muddati va narxini birga kelishib olamiz.",
+    start: "Loyiha boshlash",
+  },
+  experience: {
+    lead: "Tajriba.",
+    rest: "Uch yillik production tajribasi, hozir o‘z kompaniyam orqali.",
+    jobs: {
+      hh: {
+        years: "Hozir",
+        role: "Full-stack dasturchi",
+        place: "Freelance",
+        text: "Mijozlar uchun mobil ilovalar, saytlar va backendlar, jumladan Germaniyadagi 2givers uchun beshta ilova. Shartnomalar o‘z kompaniyam, HyperHeadz MCHJ orqali.",
+      },
+      webnum: {
+        years: "2025–2026",
+        role: "Full-stack dasturchi",
+        place: "Webnum",
+        text: "Butun stack bo‘yicha: mijoz loyihalari uchun NestJS backendlar, App Store uchun Supabase backendli AI mobil ilovalar va Next.js’dagi admin dashboard.",
+      },
+      regular: {
+        years: "2023–2024",
+        role: "Frontend o‘qituvchi",
+        place: "Regular IT School",
+        text: "Maktab o‘quvchilariga HTML, CSS va JavaScript’dan dars berdim va maktabning landing sahifasini qildim.",
+      },
+      empire: { years: "2023-yil birinchi yarmi", role: "Frontend dasturchi", place: "Empire Soft", text: "Amaliyot." },
+    },
+    education: "Ta’lim",
+    schools: {
+      tuit: { name: "Toshkent axborot texnologiyalari universiteti", what: "Bakalavr, Dasturiy injiniring" },
+      shift: { name: "Shift Academy", what: "Web dasturchi kursi" },
+    },
+    completed: "Tugatilgan",
+    cvLead: "To‘liq rezyume.",
+    cvRest: "Ikki sahifa, o‘zbek tilida, barcha loyihalar va havolalar bilan.",
+  },
+  stack: {
+    lead: "Bitta til, barcha qatlamlar.",
+    rest: "Bu yerdagi har bir vosita tugatilgan loyihada ishlatilgan.",
+    rows: {
+      web: "Web",
+      mobile: "Mobil, TV va kompyuter",
+      backend: "Backend va real-time",
+      payments: "To‘lovlar",
+      infra: "Infratuzilma",
+      ai: "AI, ovoz va video",
+    },
+  },
+  about: {
+    title: "Salom, men Shoxrux.",
+    lead: "Toshkentlik TypeScript full-stack dasturchi.",
+    rest: "Backendni loyihalayman, saytni quraman va ilovalarni chiqaraman: birinchi commit’dan App Store va Google Play’ga chiqishgacha.",
+    p1: "7 platformadagi MovieGo striming xizmatiga asos solganman. Mijozlar bilan o‘z kompaniyam, HyperHeadz MCHJ orqali ishlayman. Xorijdagi asoschilar va jamoalar butun mahsulotni qura oladigan bitta odamni topadi.",
+    p2: "Telegram va Instagram’da o‘zbek tilida dasturchilar uchun yangiliklar ham yozaman.",
+    connect: "Bog‘lanish",
+  },
+  writing: {
+    lead: "Blog.",
+    rest: "Dasturchilar uchun yangiliklarni o‘zbek tilida ulashaman.",
+    tgLead: "Telegram kanal.",
+    tgRest: "Dasturchilar uchun yangiliklar, o‘zbek tilida.",
+    igLead: "Instagram.",
+    igRest: "Dasturchilar uchun yangiliklar, o‘zbek tilida. 6 058 obunachi.",
+  },
+  contact: {
+    lead: "Loyihangiz bormi?",
+    rest: "Keling, birga quramiz.",
+    email: "Email yozish",
+  },
+  footer: {
+    company: "HyperHeadz MCHJ",
+  },
+};

@@ -1,15 +1,14 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { CvButton } from "@/components/CvButton";
 import { armKeySound, isKeySoundOn, playKey, subscribeKeySound, toggleKeySound } from "@/lib/key-sound";
-
-// The last word of the headline cycles through these.
-const words = ["web app.", "iOS app.", "Android app.", "TV app.", "desktop app.", "backend.", "whole product."];
+import type { Locale } from "@/lib/i18n";
+import type { Dict } from "@/lib/dictionaries";
 
 // Typing rhythm, in milliseconds.
 const HOLD = 1800; // a finished word stays this long
-const HOLD_LAST = 3000; // "whole product." stays longer
+const HOLD_LAST = 3000; // the last word ("whole product.") stays longer
 const GAP = 280; // empty line between deleting and typing
 const deleteDelay = () => 55 + Math.random() * 30;
 const isCapital = (ch: string) => ch !== ch.toLowerCase();
@@ -19,7 +18,7 @@ const typeDelay = (ch: string) => 70 + Math.random() * 85 + (ch === " " ? 60 : 0
  * The last word of the headline. It is deleted with backspace and the next word
  * is typed key by key, with a keyboard click for every key.
  */
-function TypedWord() {
+function TypedWord({ words }: { words: string[] }) {
   const [text, setText] = useState(words[0]);
   const [busy, setBusy] = useState(false); // keys are being pressed: the caret stops blinking
   const [still, setStill] = useState(false); // reduced motion: no typing, no caret
@@ -109,7 +108,7 @@ function TypedWord() {
       document.removeEventListener("visibilitychange", resume);
       motion.removeEventListener("change", sync);
     };
-  }, []);
+  }, [words]);
 
   return (
     <span className={`typed${busy ? " is-busy" : ""}${still ? " is-still" : ""}`} aria-hidden="true">
@@ -119,7 +118,7 @@ function TypedWord() {
   );
 }
 
-function SoundToggle() {
+function SoundToggle({ t }: { t: Dict["hero"] }) {
   const on = useSyncExternalStore(subscribeKeySound, isKeySoundOn, () => false);
 
   useEffect(() => {
@@ -142,8 +141,8 @@ function SoundToggle() {
       className="sound-btn"
       data-sound-toggle=""
       aria-pressed={on}
-      aria-label="Keyboard sound"
-      title={on ? "Mute the keyboard sound" : "Play the keyboard sound"}
+      aria-label={t.sound}
+      title={on ? t.soundMute : t.soundPlay}
       onClick={toggleKeySound}
     >
       <svg
@@ -174,7 +173,11 @@ function SoundToggle() {
   );
 }
 
-export function HeroStage() {
+export function HeroStage({ lang, t, cv }: { lang: Locale; t: Dict["hero"]; cv: Dict["cv"] }) {
+  // The typed word never wraps, so on a narrow screen the headline shrinks
+  // until the longest word fits (Russian words are long).
+  const longest = Math.max(...t.words.map((w) => w.length));
+
   // The twinkling stars repaint on the main thread: rest them, and the apps
   // on the rim, while the hero is off screen.
   useEffect(() => {
@@ -191,23 +194,23 @@ export function HeroStage() {
         <p className="badge">
           <span className="badge__dot" aria-hidden="true" />
           <span>
-            Available for new projects<span className="badge__where"> · Tashkent, UTC+5</span>
+            {t.available}
+            <span className="badge__where"> · {t.where}</span>
           </span>
         </p>
-        <h1 className="hero__title">
-          <span className="hero__title-line">I build your</span>
-          <span className="sr-only">whole product.</span>
-          <TypedWord />
+        <h1 className="hero__title" style={{ "--chars": longest } as CSSProperties}>
+          <span className="hero__title-line">{t.before}</span>
+          <span className="sr-only">{t.words[t.words.length - 1]}</span>
+          <TypedWord words={t.words} />
         </h1>
         <p className="hero__lead">
-          <strong>Shoxrux Asadov, TypeScript full-stack engineer.</strong> One language from the database to the TV.
-          Founder of MovieGo, a streaming service on 7 platforms.
+          <strong>{t.leadStrong}</strong> {t.lead}
         </p>
         <div className="hero__buttons">
           <a href="#contact" className="pill pill--white">
-            Start a project
+            {t.start}
           </a>
-          <CvButton className="pill pill--dark">
+          <CvButton lang={lang} t={cv} className="pill pill--dark">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -223,9 +226,9 @@ export function HeroStage() {
               <path d="M7 10l5 5 5-5" />
               <path d="M5 20h14" />
             </svg>
-            Download CV
+            {t.cv}
           </CvButton>
-          <SoundToggle />
+          <SoundToggle t={t} />
         </div>
       </div>
     </div>

@@ -125,12 +125,6 @@ button:focus-visible {
   }
 }
 
-@media (max-width: 340px) {
-  .nav__brand span {
-    display: none;
-  }
-}
-
 .nav__links {
   position: relative;
   display: flex;
@@ -171,8 +165,245 @@ button:focus-visible {
     opacity 0.3s;
 }
 
-@media (max-width: 760px) {
+/* Below 980px the section links no longer fit next to the language button
+   and "Start a project" (the Uzbek words need about 960px), so the bar keeps
+   only the name, the language and the button, as on phones. */
+@media (max-width: 980px) {
   .nav__links {
+    display: none;
+  }
+}
+
+/* ---------- language menu (variant A, Shoxrux 2026-12-21) ---------- */
+
+/* The language button and "Start a project" sit together at the right end;
+   the button takes the pill's height. */
+.nav__end {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.lang {
+  position: relative;
+  display: flex;
+}
+
+.lang__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  color: #e9e9ee;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lang__btn:hover,
+.lang.is-open .lang__btn {
+  background: linear-gradient(rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+}
+
+.lang__btn > svg:first-child {
+  color: #a9a9b3;
+}
+
+.lang__chev {
+  color: #a9a9b3;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.lang.is-open .lang__chev {
+  transform: rotate(180deg);
+}
+
+/* The list: dark frosted glass under the button, its right edge on the
+   button's. Opaque enough that the hero text does not show through. */
+.lang__list {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 60;
+  min-width: 196px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(16, 16, 21, 0.95);
+  backdrop-filter: blur(28px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 18px 40px rgba(0, 0, 0, 0.45);
+  transform-origin: top right;
+  animation: lang-in 0.18s var(--ease-out);
+}
+
+.lang__list[hidden] {
+  display: none;
+}
+
+@keyframes lang-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+/* Links in the header, buttons in the CV window: they look the same. */
+.lang__list a,
+.lang__list button {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  color: #a9a9b3;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.lang__list a:hover,
+.lang__list button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.lang__list .is-current,
+.lang__list .is-current:hover {
+  color: #fff;
+  background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.lang__item-code {
+  width: 20px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #6c6c77;
+}
+
+.lang__list .is-current .lang__item-code {
+  color: #fff;
+}
+
+.lang__check {
+  margin-left: auto;
+  color: #fff;
+}
+
+/* Phones: only the globe, in a round button, so the name and
+   "Start a project" still fit on one line. */
+@media (max-width: 520px) {
+  /* A set width: aspect-ratio drew the circle wider than the space the row
+     gave it, under the white button. 39px is the pill's height here. */
+  .lang__btn {
+    width: 39px;
+    padding: 0;
+    justify-content: center;
+  }
+  .lang__btn > svg:first-child {
+    color: #e9e9ee;
+  }
+  .lang__code,
+  .lang__chev {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .lang__btn {
+    width: 36px;
+  }
+}
+
+/* In the CV window the button is as tall as download and close, and keeps
+   its language code on phones too, so you can see which CV is open. */
+.lang--cv .lang__btn {
+  width: auto;
+  height: 40px;
+  padding: 0 12px;
+}
+
+@media (max-width: 520px) {
+  .lang--cv .lang__btn {
+    padding: 0 11px 0 10px;
+    gap: 6px;
+  }
+  .lang--cv .lang__code {
+    display: inline;
+  }
+}
+
+/* Phones: a little less air step by step, so the name, the globe and
+   "Start a project" fit on one line in every language down to 360px
+   ("Loyiha boshlash" is the longest). Below 360px the name goes. */
+@media (max-width: 430px) {
+  .nav {
+    gap: 8px;
+    padding-left: 12px;
+  }
+  .nav__brand {
+    gap: 8px;
+  }
+  .nav__end {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 400px) {
+  .nav__brand {
+    font-size: 15px;
+  }
+  .nav .pill--sm {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav__brand {
+    font-size: 14.5px;
+  }
+  .nav .pill--sm {
+    font-size: 12.5px;
+    padding: 10px 11px;
+  }
+  /* the pill is 35px tall here: keep the globe round */
+  .lang__btn {
+    width: 35px;
+  }
+}
+
+@media (max-width: 370px) {
+  .nav__brand {
+    font-size: 14px;
+  }
+  .nav .pill--sm {
+    font-size: 12px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 359px) {
+  .nav__brand span {
     display: none;
   }
 }
@@ -346,9 +577,12 @@ button:focus-visible {
   align-items: center;
 }
 
+/* The typed word never wraps, so the headline shrinks until its longest word
+   (--chars letters, set by the page) fits the screen. English keeps the old
+   size everywhere; long Russian words get smaller on phones. */
 .hero__title {
   margin: 26px 0 0;
-  font-size: clamp(44px, 6vw, 84px);
+  font-size: min(clamp(44px, 6vw, 84px), calc((100vw - 2 * max(4vw, 16px)) / (var(--chars, 14) * 0.56)));
   line-height: 1.02;
   letter-spacing: -0.045em;
   font-weight: 600;
@@ -1910,6 +2144,9 @@ html.modal-open {
 /* ---------- reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
+  .lang__list {
+    animation: none;
+  }
   html {
     scroll-behavior: auto;
   }

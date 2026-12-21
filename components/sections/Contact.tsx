@@ -1,18 +1,19 @@
 import Image from "next/image";
 import { Arrow, BrandMark, GlassObject, H2, LineIcon, RoundIcon, Section, Two, external } from "@/components/ui";
 import hh from "@/images/logos/logo-hh.png";
+import type { Dict } from "@/lib/dictionaries";
 
-export function Writing() {
+export function Writing({ t }: { t: Dict["writing"] }) {
   return (
     <Section id="writing">
-      <H2 lead="Writing." rest="I share developer news in Uzbek." />
+      <H2 lead={t.lead} rest={t.rest} />
       <div className="grid grid--320">
         <a href="https://t.me/shoxruxasadovv" className="card link-card" {...external}>
           <RoundIcon>
             {/* Telegram's own mark: the plain paper plane did not read as Telegram */}
             <BrandMark icon="telegram" size={22} />
           </RoundIcon>
-          <Two size={20} lead="Telegram channel." rest="Developer news in Uzbek." />
+          <Two size={20} lead={t.tgLead} rest={t.tgRest} />
           <span className="lnk push-down">
             t.me/shoxruxasadovv <Arrow />
           </span>
@@ -21,7 +22,7 @@ export function Writing() {
           <RoundIcon>
             <LineIcon name="insta" />
           </RoundIcon>
-          <Two size={20} lead="Instagram." rest="Developer news in Uzbek. 6,058 followers." />
+          <Two size={20} lead={t.igLead} rest={t.igRest} />
           <span className="lnk push-down">
             @shoxruxasadovv <Arrow />
           </span>
@@ -33,7 +34,7 @@ export function Writing() {
 
 const EMAIL = "info@hyperheadz.uz";
 
-export function Contact() {
+export function Contact({ t }: { t: Dict["contact"] }) {
   return (
     <Section id="contact">
       <div className="card cta">
@@ -41,14 +42,14 @@ export function Contact() {
         <div className="cta__inner">
           <GlassObject kind="envelope" width={190} height={158} className="cta__object" />
           <h2 className="cta__title">
-            <span className="lead">Have a project?</span> Let’s build it.
+            <span className="lead">{t.lead}</span> {t.rest}
           </h2>
           <a href={`mailto:${EMAIL}`} className="cta__email">
             {EMAIL}
           </a>
           <div className="cta__buttons">
             <a href={`mailto:${EMAIL}`} className="pill pill--white">
-              Write an email
+              {t.email}
             </a>
             <a href="https://t.me/shoxruxasadovv" className="pill pill--dark" {...external}>
               Telegram
@@ -66,7 +67,7 @@ export function Contact() {
   );
 }
 
-export function Footer() {
+export function Footer({ t }: { t: Dict["footer"] }) {
   return (
     <footer className="footer">
       <div className="footer__inner">
@@ -79,7 +80,7 @@ export function Footer() {
           <span>
             © 2026 Shoxrux Asadov ·{" "}
             <a href="https://hyperheadz.uz" className="footer__company" {...external}>
-              HyperHeadz LLC
+              {t.company}
             </a>
           </span>
         </span>

@@ -37,12 +37,12 @@ const apps: { name: string; icon: StaticImageData }[] = [
  * planet's centre; the arms turn from one side to the other with evenly
  * spaced delays, so there is always a line of apps on the rim. CSS only.
  */
-export function AppRim() {
+export function AppRim({ label }: { label: string }) {
   return (
     <div
       className="rim"
       role="img"
-      aria-label={`Apps I have built: ${apps.map((a) => a.name).join(", ")}`}
+      aria-label={`${label}: ${apps.map((a) => a.name).join(", ")}`}
       style={{ "--n": apps.length } as CSSProperties}
     >
       <div className="rim__glow" aria-hidden="true" />

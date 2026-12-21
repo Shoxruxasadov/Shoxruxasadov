@@ -1,21 +1,25 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LangMenu } from "@/components/LangMenu";
+import type { Locale } from "@/lib/i18n";
+import type { Dict } from "@/lib/dictionaries";
 
 // Each link lights up from the first section it covers until the next link's
 // section starts. Work covers MovieGo, the apps and the websites; About starts
 // at the experience, since experience and the stack are about Shoxrux too.
+// Their words come from the dictionary, in this order.
 const links = [
-  { label: "Work", href: "#work", from: "work" },
-  { label: "Services", href: "#services", from: "services" },
-  { label: "About", href: "#about", from: "experience" },
-  { label: "Writing", href: "#writing", from: "writing" },
-  { label: "Contact", href: "#contact", from: "contact" },
+  { href: "#work", from: "work" },
+  { href: "#services", from: "services" },
+  { href: "#about", from: "experience" },
+  { href: "#writing", from: "writing" },
+  { href: "#contact", from: "contact" },
 ];
 
 type Mark = { left: number; width: number; on: boolean };
 
-export function Header() {
+export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
   const [active, setActive] = useState(-1); // -1: the hero, no link lit
   const [mark, setMark] = useState<Mark>({ left: 0, width: 0, on: false });
   const refs = useRef<(HTMLAnchorElement | null)[]>([]);
@@ -102,7 +106,7 @@ export function Header() {
 
   return (
     <header className="site-header">
-      <nav className="nav" aria-label="Main">
+      <nav className="nav" aria-label={t.label}>
         <a href="#top" className="nav__brand">
           <img src="/images/logo.png" alt="" width={24} height={20} />
           <span>Shoxrux Asadov</span>
@@ -123,13 +127,17 @@ export function Header() {
               className={i === active ? "is-active" : undefined}
               aria-current={i === active ? "location" : undefined}
             >
-              {link.label}
+              {t.links[i]}
             </a>
           ))}
         </div>
-        <a href="#contact" className="pill pill--white pill--sm">
-          Start a project
-        </a>
+        <div className="nav__end">
+          {/* Another language opens at the section being read. */}
+          <LangMenu lang={lang} label={t.language} hash={active >= 0 ? links[active].href : ""} />
+          <a href="#contact" className="pill pill--white pill--sm">
+            {t.start}
+          </a>
+        </div>
       </nav>
     </header>
   );

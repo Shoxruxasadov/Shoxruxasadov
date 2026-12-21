@@ -3,6 +3,7 @@
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { Arrow, GlassObject, H2, Section, external } from "@/components/ui";
+import type { Dict } from "@/lib/dictionaries";
 import teamlunch from "@/images/apps/icon-teamlunch.jpg";
 import teamlunch1 from "@/images/apps/shot-teamlunch-1.jpg";
 import teamlunch2 from "@/images/apps/shot-teamlunch-2.jpg";
@@ -39,11 +40,12 @@ import lorenzon from "@/images/sites/icon-lorenzon.png";
 import speakem from "@/images/apps/icon-speakem.jpg";
 
 type App = {
-  key: string;
+  /** Also the key of its description in the dictionary. */
+  key: keyof Dict["apps"]["desc"];
   name: string;
-  desc: string;
   year: string;
-  stack: string;
+  /** null: under NDA. */
+  stack: string | null;
   /** Store name and link; MovieGo is on both stores. */
   stores: [string, string][];
   icon: StaticImageData;
@@ -56,21 +58,19 @@ type App = {
 // Lorenzon is not out yet: the store and the screenshots say "Coming soon".
 // MovieGo launched in 2025; in 2024 it was only an unfinished idea.
 const apps: App[] = [
-  { key: "teamlunch", name: "TeamLunch", desc: "Catering for teams, plus an app for restaurants.", year: "2026", stack: "React Native", stores: [["App Store", "https://apps.apple.com/uz/app/teamlunch/id6794236697"]], icon: teamlunch, shots: [teamlunch1, teamlunch2, teamlunch3] },
-  { key: "calway", name: "CalWay", desc: "AI calorie counter from a photo of your meal.", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/calway-ai-calorie-counter/id6758726444"]], icon: calway, shots: [calway1, calway2, calway3] },
-  { key: "plantus", name: "Plantus", desc: "AI plant identifier with care guides.", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/ai-plant-identifier-plantus/id6759219129"]], icon: plantus, shots: [plantus1, plantus2, plantus3] },
-  { key: "antiqpro", name: "AntiqPro", desc: "AI antique identifier with price estimates.", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/antique-identifier-antiqpro/id6759549299"]], icon: antiqpro, shots: [antiqpro1, antiqpro2, antiqpro3] },
-  { key: "cointerest", name: "Cointerest", desc: "AI coin identifier: value, grade and history.", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/coin-identifier-cointerest/id6760106782"]], icon: cointerest, shots: [cointerest1, cointerest2, cointerest3] },
-  { key: "gardenz", name: "Gardenz", desc: "Garden planner with a planting calendar and reminders.", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/gardenz-garden-planner/id6762184653"]], icon: gardenz, shots: [gardenz1, gardenz2, gardenz3] },
-  { key: "speakem", name: "Speakem", desc: "Details under NDA.", year: "2026", stack: "Under NDA", stores: [["App Store", "https://apps.apple.com/us/app/speakem/id6787408327"]], icon: speakem, shots: [] },
-  { key: "avtotest", name: "Avto Test", desc: "Driving exam practice, 50K+ downloads.", year: "2025", stack: "Flutter", stores: [["Google Play", "https://play.google.com/store/apps/details?id=com.mycompany.avtosinov"]], icon: avtotest, shots: [avtotest1, avtotest2, avtotest3] },
-  { key: "moviego", name: "MovieGo", desc: "A streaming service with watch-together rooms and voice chat.", year: "2025", stack: "React Native", stores: [["App Store", "https://apps.apple.com/us/app/moviego/id6802712031"], ["Google Play", "https://play.google.com/store/apps/details?id=com.hyperheadz.moviego"]], icon: moviego, shots: [moviego1, moviego2, moviego3] },
-  { key: "lorenzon", name: "Lorenzon", desc: "A music streaming service, similar to Spotify.", year: "2025", stack: "React Native", stores: [], icon: lorenzon, shots: [], soon: true },
+  { key: "teamlunch", name: "TeamLunch", year: "2026", stack: "React Native", stores: [["App Store", "https://apps.apple.com/uz/app/teamlunch/id6794236697"]], icon: teamlunch, shots: [teamlunch1, teamlunch2, teamlunch3] },
+  { key: "calway", name: "CalWay", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/calway-ai-calorie-counter/id6758726444"]], icon: calway, shots: [calway1, calway2, calway3] },
+  { key: "plantus", name: "Plantus", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/ai-plant-identifier-plantus/id6759219129"]], icon: plantus, shots: [plantus1, plantus2, plantus3] },
+  { key: "antiqpro", name: "AntiqPro", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/antique-identifier-antiqpro/id6759549299"]], icon: antiqpro, shots: [antiqpro1, antiqpro2, antiqpro3] },
+  { key: "cointerest", name: "Cointerest", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/coin-identifier-cointerest/id6760106782"]], icon: cointerest, shots: [cointerest1, cointerest2, cointerest3] },
+  { key: "gardenz", name: "Gardenz", year: "2026", stack: "React Native · AI", stores: [["App Store", "https://apps.apple.com/us/app/gardenz-garden-planner/id6762184653"]], icon: gardenz, shots: [gardenz1, gardenz2, gardenz3] },
+  { key: "speakem", name: "Speakem", year: "2026", stack: null, stores: [["App Store", "https://apps.apple.com/us/app/speakem/id6787408327"]], icon: speakem, shots: [] },
+  { key: "avtotest", name: "Avto Test", year: "2025", stack: "Flutter", stores: [["Google Play", "https://play.google.com/store/apps/details?id=com.mycompany.avtosinov"]], icon: avtotest, shots: [avtotest1, avtotest2, avtotest3] },
+  { key: "moviego", name: "MovieGo", year: "2025", stack: "React Native", stores: [["App Store", "https://apps.apple.com/us/app/moviego/id6802712031"], ["Google Play", "https://play.google.com/store/apps/details?id=com.hyperheadz.moviego"]], icon: moviego, shots: [moviego1, moviego2, moviego3] },
+  { key: "lorenzon", name: "Lorenzon", year: "2025", stack: "React Native", stores: [], icon: lorenzon, shots: [], soon: true },
 ];
 
-const SOON = "Coming soon";
-
-export function Apps() {
+export function Apps({ t }: { t: Dict["apps"] }) {
   const [sel, setSel] = useState(0); // TeamLunch first
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const cur = apps[sel];
@@ -91,10 +91,10 @@ export function Apps() {
 
   return (
     <Section id="apps">
-      <H2 lead="Apps on the stores." rest="AI apps, a catering service and a driving exam trainer." />
+      <H2 lead={t.lead} rest={t.rest} />
       <div className="apps">
         <div className="apps__info">
-          <div role="tablist" aria-label="Apps" className="apps__tabs" onKeyDown={onKey}>
+          <div role="tablist" aria-label={t.tabs} className="apps__tabs" onKeyDown={onKey}>
             {apps.map((a, k) => (
               <button
                 key={a.key}
@@ -120,21 +120,21 @@ export function Apps() {
             <h3 className="apps__name">{cur.name}</h3>
             <dl className="rows">
               <div>
-                <dt>Overview</dt>
-                <dd>{cur.desc}</dd>
+                <dt>{t.overview}</dt>
+                <dd>{t.desc[cur.key]}</dd>
               </div>
               <div>
-                <dt>Year</dt>
+                <dt>{t.year}</dt>
                 <dd>{cur.year}</dd>
               </div>
               <div>
-                <dt>Built with</dt>
-                <dd>{cur.stack}</dd>
+                <dt>{t.builtWith}</dt>
+                <dd>{cur.stack ?? t.underNda}</dd>
               </div>
               <div>
-                <dt>Store</dt>
+                <dt>{t.store}</dt>
                 {soon ? (
-                  <dd className="rows__soon">{SOON}</dd>
+                  <dd className="rows__soon">{t.soon}</dd>
                 ) : (
                   <dd className="rows__links">
                     {cur.stores.map(([store, href]) => (
@@ -155,13 +155,13 @@ export function Apps() {
           {cur.shots.length ? (
             <div className="apps__shots" key={cur.key}>
               <Image src={cur.shots[0]} placeholder="blur" alt="" sizes="180px" className="shot shot--left" />
-              <Image src={cur.shots[1]} placeholder="blur" alt={`${cur.name} screenshot`} sizes="206px" className="shot shot--mid" />
+              <Image src={cur.shots[1]} placeholder="blur" alt={t.shotAlt.replace("{name}", cur.name)} sizes="206px" className="shot shot--mid" />
               <Image src={cur.shots[2]} placeholder="blur" alt="" sizes="180px" className="shot shot--right" />
             </div>
           ) : (
             <div className="apps__nda" key={cur.key}>
               <GlassObject kind={soon ? "phones" : "lock"} />
-              <p>{soon ? SOON : "Details under NDA"}</p>
+              <p>{soon ? t.soon : t.nda}</p>
             </div>
           )}
         </div>
