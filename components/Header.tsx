@@ -23,6 +23,28 @@ export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
   const [active, setActive] = useState(-1); // -1: the hero, no link lit
   const [mark, setMark] = useState<Mark>({ left: 0, width: 0, on: false });
   const refs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const header = useRef<HTMLElement>(null);
+
+  // The dark band behind the header is clear at the top of the page, so the
+  // night sky shows round the glass bar, and comes in over the first 80px of
+  // scroll, before the hero's words reach it (Shoxrux, 2026-12-21: the band
+  // hid the sky on both sides of the bar when nothing was under it).
+  useEffect(() => {
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      header.current?.style.setProperty("--band", String(Math.min(1, window.scrollY / 80)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   // The active section is the last one whose top has passed a reading line
   // a third of the way down the window. At the very bottom it is Contact,
@@ -105,7 +127,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
   }, [active]);
 
   return (
-    <header className="site-header">
+    <header ref={header} className="site-header">
       <nav className="nav" aria-label={t.label}>
         <a href="#top" className="nav__brand">
           <img src="/images/logo.png" alt="" width={24} height={20} />

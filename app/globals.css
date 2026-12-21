@@ -63,7 +63,9 @@ button:focus-visible {
 }
 
 /* A dark band along the top of the window: the page fades out before it
-   reaches the glass header. Shoxrux chose this (variant C) over the glass alone. */
+   reaches the glass header. Shoxrux chose this (variant C) over the glass alone.
+   At the top of the page it is clear, so the sky shows on both sides of the
+   bar; Header.tsx raises --band from 0 to 1 over the first 80px of scroll. */
 .site-header::before {
   content: "";
   position: absolute;
@@ -71,6 +73,7 @@ button:focus-visible {
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(#050507 30%, rgba(5, 5, 7, 0.85) 60%, rgba(5, 5, 7, 0));
+  opacity: var(--band, 0);
 }
 
 .nav {
